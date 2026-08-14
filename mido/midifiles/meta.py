@@ -564,11 +564,6 @@ class MetaMessage(BaseMessage):
         msg = build_meta_message(msg_bytes[1], data)
         return msg
 
-    def _get_value_names(self):
-        """Used by BaseMessage.__repr__()."""
-        spec = _META_SPEC_BY_TYPE[self.type]
-        return spec.attributes + ['time']
-
 
 class UnknownMetaMessage(MetaMessage):
     def __init__(self, type_byte, data=None, time=0, type='unknown_meta', **kwargs):
