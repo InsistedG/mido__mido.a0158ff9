@@ -156,16 +156,6 @@ class BaseInput(BasePort):
     """
     is_input = True
 
-    def __init__(self, name='', **kwargs):
-        """Create an input port.
-
-        name is the port name, as returned by input_names(). If
-        name is not passed, the default input is used instead.
-        """
-        BasePort.__init__(self, name, **kwargs)
-        self._parser = Parser()
-        self._messages = self._parser.messages  # Shortcut.
-
     def _check_callback(self):
         if hasattr(self, 'callback') and self.callback is not None:
             raise ValueError('a callback is set for this port')
