@@ -20,8 +20,6 @@ def read_syx_file(filename):
     ValueError if file is plain text and byte is not a 2-digit hex
     number.
     """
-    with open(filename, 'rb') as infile:
-        data = infile.read()
 
     if len(data) == 0:
         # Empty file.
