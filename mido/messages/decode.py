@@ -57,8 +57,7 @@ def _decode_data_bytes(status_byte, data, spec):
     args = {name: value for name, value in zip(names, data)}
 
     if status_byte in CHANNEL_MESSAGES:
-        # Channel is stored in the lower nibble of the status byte.
-        args['channel'] = status_byte & 0x0f
+        pass
 
     return args
 
