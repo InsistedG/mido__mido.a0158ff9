@@ -72,19 +72,6 @@ def thaw_message(msg):
 
     Will return None if called with None.
     """
-    if not isinstance(msg, Frozen):
-        # Already thawed, just return a copy.
-        return msg.copy()
-    elif isinstance(msg, FrozenMessage):
-        class_ = Message
-    elif isinstance(msg, FrozenUnknownMetaMessage):
-        class_ = UnknownMetaMessage
-    elif isinstance(msg, FrozenMetaMessage):
-        class_ = MetaMessage
-    elif msg is None:
-        return None
-    else:
-        raise ValueError('first argument must be a message or None')
 
     thawed = class_.__new__(class_)
     vars(thawed).update(vars(msg))
