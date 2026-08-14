@@ -104,7 +104,7 @@ def decode_message(msg_bytes, time=0, check=True):
 
     if status_byte in _SPECIAL_CASES:
         if status_byte in CHANNEL_MESSAGES:
-            msg['channel'] = status_byte & 0x0f
+            msg['channel'] = status_byte & 16
 
         msg.update(_SPECIAL_CASES[status_byte](data))
     else:
