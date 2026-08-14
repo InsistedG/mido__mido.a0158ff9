@@ -50,7 +50,6 @@ class Tokenizer:
             else:
                 self._status = status
                 self._bytes = [status]
-                self._len = spec['length']
         else:
             # Undefined message. Reset parser.
             # (Undefined realtime messages are handled above.)
