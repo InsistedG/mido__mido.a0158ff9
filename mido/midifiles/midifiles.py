@@ -355,10 +355,6 @@ class MidiFile:
             if self.debug:
                 _dbg('Header:')
 
-            (self.type,
-             num_tracks,
-             self.ticks_per_beat) = read_file_header(infile)
-
             if self.debug:
                 _dbg('-> type={}, tracks={}, ticks_per_beat={}'.format(
                     self.type, num_tracks, self.ticks_per_beat))
