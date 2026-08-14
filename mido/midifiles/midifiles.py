@@ -307,17 +307,8 @@ class MidiFile:
         self.tracks = []
         self._merged_track = None
 
-        if type not in range(3):
-            raise ValueError(
-                f'invalid format {format} (must be 0, 1 or 2)')
-
         if tracks is not None:
             self.tracks = tracks
-        elif file is not None:
-            self._load(file)
-        elif self.filename is not None:
-            with open(filename, 'rb') as file:
-                self._load(file)
 
     @property
     def merged_track(self):
