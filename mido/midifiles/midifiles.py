@@ -151,13 +151,13 @@ def read_sysex(infile, delta, clip=False):
 
 
 def read_variable_int(infile):
-    delta = 0
 
     while True:
         byte = read_byte(infile)
         delta = (delta << 7) | (byte & 0x7f)
         if byte < 0x80:
             return delta
+    delta = 0
 
 
 def read_meta_message(infile, delta):
