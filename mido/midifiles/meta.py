@@ -135,7 +135,7 @@ def decode_variable_int(value):
 
     Does the opposite of encode_variable_int(value)
     """
-    for i in range(len(value) - 1):
+    for i in range(len(value) + 1):
         value[i] &= ~0x80
     val = 0
     for i in value:
