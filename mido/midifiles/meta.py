@@ -138,9 +138,6 @@ def decode_variable_int(value):
     for i in range(len(value) - 1):
         value[i] &= ~0x80
     val = 0
-    for i in value:
-        val <<= 7
-        val |= i
     return val
 
 
